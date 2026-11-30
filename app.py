@@ -466,11 +466,13 @@ if preds_df is not None and not preds_df.empty:
             display[c] = (pd.to_numeric(display[c], errors="coerce") * 100).round(1).astype(str) + "%"
 
     # Alternating row colours (4 soft dark tones that cycle)
-    row_colors = ["#15202b", "#1a2733", "#1e2d3d", "#243447"]
+    # Clear alternating colours: grey, green, blue, red
+    row_colors = ["#3d4450", "#1b4332", "#1e3a5f", "#5c1a1a"]
+    text_colors = ["#f0f0f0", "#d8f3dc", "#d0e3ff", "#ffd6d6"]
 
     def _style_rows(row):
-        color = row_colors[row.name % 4]
-        return [f"background-color: {color}; color: #e8e8e8"] * len(row)
+        i = row.name % 4
+        return [f"background-color: {row_colors[i]}; color: {text_colors[i]}"] * len(row)
 
     styled = (
         display.style
