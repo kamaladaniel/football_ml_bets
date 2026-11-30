@@ -233,8 +233,8 @@ with st.sidebar:
 
     only_today = st.toggle(
         "Only leagues with fixtures on this date",
-        value=True,
-        help="Further filters your selected leagues to those that actually have matches",
+        value=False,
+        help="Leave OFF to always run your selected leagues. Turn ON only if you want to auto-skip leagues with no fixtures that day.",
     )
     download_fresh = st.toggle(
         "Download fresh data",
@@ -494,6 +494,12 @@ if preds_df is not None and not preds_df.empty:
     )
 else:
     st.write("No predictions yet. Select leagues in the sidebar and press **Run predictions**.")
+    st.info(
+        "If you already ran and still see nothing: "
+        "1) Make sure the fixtures filter is **OFF**, "
+        "2) Try another league, "
+        "3) The API may have returned no upcoming fixtures for that league."
+    )
 
 # ---------------------------------------------------------------------------
 # Quick stats
